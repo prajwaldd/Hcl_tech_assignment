@@ -1,0 +1,42 @@
+[
+  {
+    "id": "claim_old_100",
+    "employee_name": "Alice Smith",
+    "department": "Sales",
+    "purpose": "Q1 Planning Session",
+    "submission_date": "2026-03-05",
+    "travel_start_date": "2026-03-01",
+    "travel_end_date": "2026-03-03",
+    "status": "Approved",
+    "expenses": [
+      {
+        "id": "exp_old_101",
+        "category": "Flight",
+        "amount": 250.00,
+        "date": "2026-03-01",
+        "vendor": "United Airlines",
+        "description": "Economy flight to Chicago"
+      }
+    ]
+  },
+  {
+    "id": "claim_old_999",
+    "employee_name": "Evan Wright",
+    "department": "HR",
+    "purpose": "Software Training in Austin",
+    "submission_date": "2026-05-12",
+    "travel_start_date": "2026-05-10",
+    "travel_end_date": "2026-05-11",
+    "status": "Approved",
+    "expenses": [
+      {
+        "id": "exp_old_999",
+        "category": "Flight",
+        "amount": 350.00,
+        "date": "2026-05-10",
+        "vendor": "Delta Airlines",
+        "description": "Economy class flight to Austin"
+      }
+    ]
+  }
+]

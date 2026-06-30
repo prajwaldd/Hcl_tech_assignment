@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Corp - AI Travel Reimbursement Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <div class="logo-text">
+                    <h1>Reimburse<span>Agent</span></h1>
+                    <p>AI-Assisted Travel Policy Auditor</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-view-policy" class="btn btn-secondary">
+                    <i class="fa-solid fa-book"></i> View Travel Policy
+                </button>
+                <div class="api-status">
+                    <span class="status-dot online"></span>
+                    <span id="api-status-text">Backend: Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: CLAIM INTAKE -->
+            <section class="dashboard-col col-intake">
+                <div class="card card-glow">
+                    <div class="card-header">
+                        <i class="fa-solid fa-file-invoice-dollar icon-accent"></i>
+                        <h2>Claim Intake</h2>
+                    </div>
+                    
+                    <!-- Load Sample Claim -->
+                    <div class="form-group">
+                        <label for="select-sample-claim">Load Sample Claim Scenario</label>
+                        <div class="select-wrapper">
+                            <select id="select-sample-claim">
+                                <option value="" disabled selected>-- Select a scenario --</option>
+                                <option value="claim_001">Claim 1: Alice Smith (Approved Case)</option>
+                                <option value="claim_002">Claim 2: Bob Jones (Partially Approved Case)</option>
+                                <option value="claim_003">Claim 3: Charlie Brown (Rejected Case)</option>
+                                <option value="claim_004">Claim 4: Diana Prince (Manual Review Case)</option>
+                                <option value="claim_005">Claim 5: Evan Wright (Duplicate Detection Case)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="divider"><span>Or Edit Claim Details</span></div>
+
+                    <!-- Claim Meta Info -->
+                    <div class="claim-meta-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-employee-name">Employee Name</label>
+                                <input type="text" id="input-employee-name" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-department">Department</label>
+                                <input type="text" id="input-department" placeholder="Engineering">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-purpose">Trip Purpose</label>
+                            <input type="text" id="input-purpose" placeholder="Client meeting or conference name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-start-date">Start Date</label>
+                                <input type="date" id="input-start-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-end-date">End Date</label>
+                                <input type="date" id="input-end-date">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses List -->
+                    <div class="expenses-section">
+                        <div class="expenses-header">
+                            <h3>Expenses List</h3>
+                            <button id="btn-add-expense" class="btn btn-sm btn-secondary">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div id="expenses-list-container" class="expenses-list">
+                            <!-- Dynamically populated -->
+                            <div class="empty-list-message">No expenses added yet.</div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button id="btn-submit-claim" class="btn btn-primary btn-block btn-lg pulse-button">
+                        <i class="fa-solid fa-brain"></i> Audit Claim with Agent
+                    </button>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: AGENT THINKING CONSOLE -->
+            <section class="dashboard-col col-console">
+                <div class="card card-console">
+                    <div class="card-header console-header">
+                        <div class="console-title">
+                            <i class="fa-solid fa-terminal icon-accent text-glow"></i>
+                            <h2>Agent Audit Trail</h2>
+                        </div>
+                        <div class="console-controls">
+                            <span class="console-dot red"></span>
+                            <span class="console-dot yellow"></span>
+                            <span class="console-dot green"></span>
+                        </div>
+                    </div>
+                    
+                    <div id="console-output" class="console-body">
+                        <div class="console-welcome">
+                            <i class="fa-solid fa-robot welcome-bot-icon"></i>
+                            <h3>Awaiting Claim Submission</h3>
+                            <p>Select a sample claim on the left and click <strong>"Audit Claim with Agent"</strong> to watch the agent analyze the claim in real-time using policy lookup, receipt checks, and limit validations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 3: DECISION & ANALYSIS -->
+            <section class="dashboard-col col-decision">
+                <div class="card card-glow" id="decision-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-chart-pie icon-accent"></i>
+                        <h2>Evaluation Result</h2>
+                    </div>
+
+                    <div id="decision-output-placeholder" class="decision-placeholder">
+                        <i class="fa-solid fa-shield-halved placeholder-icon"></i>
+                        <h3>Audit Results Will Appear Here</h3>
+                        <p>Once audited, the agent's decision, approved/deducted amounts, and policy violations will be displayed in this panel.</p>
+                    </div>
+
+                    <div id="decision-output-content" class="decision-content hidden">
+                        <!-- Decision Badge -->
+                        <div class="decision-badge-container">
+                            <span id="decision-badge" class="badge badge-approve">APPROVE</span>
+                            <div class="confidence-container">
+                                <span class="confidence-label">Confidence:</span>
+                                <span id="confidence-value" class="confidence-val">95%</span>
+                            </div>
+                        </div>
+
+                        <!-- Financial Summary -->
+                        <div class="financial-summary">
+                            <div class="financial-stat claimed">
+                                <span class="stat-label">Claimed Total</span>
+                                <span id="stat-claimed-amount" class="stat-value">$0.00</span>
+                            </div>
+                            <div class="financial-stat approved">
+                                <span class="stat-label">Approved</span>
+                                <span id="stat-approved-amount" class="stat-value">$0.00</span>
+                            </div>
+                            <div class="financial-stat deducted">
+                                <span class="stat-label">Deducted</span>
+                                <span id="stat-deducted-amount" class="stat-value">$0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Explanation Narrative -->
+                        <div class="analysis-section explanation-section">
+                            <h4><i class="fa-solid fa-quote-left"></i> Agent Explanation</h4>
+                            <p id="decision-explanation" class="explanation-text"></p>
+                        </div>
+
+                        <!-- Deductions Breakdown -->
+                        <div id="section-deductions" class="analysis-section hidden">
+                            <h4><i class="fa-solid fa-tags text-warning"></i> Deductions & Adjustments</h4>
+                            <div class="table-container">
+                                <table class="result-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Amount</th>
+                                            <th>Reason</th>
+                                            <th>Policy Ref</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-deductions-body">
+                                        <!-- Dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Missing Documents / Warnings -->
+                        <div id="section-missing-docs" class="analysis-section warning-box hidden">
+                            <h4><i class="fa-solid fa-circle-exclamation"></i> Missing Documentation</h4>
+                            <ul id="list-missing-docs">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </div>
+
+                        <!-- Policy Violations -->
+                        <div id="section-violations" class="analysis-section danger-box hidden">
+                            <h4><i class="fa-solid fa-ban"></i> Policy Violations</h4>
+                            <ul id="list-violations">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </div>
+
+                        <!-- Manual Review Actions -->
+                        <div id="section-manual-action" class="analysis-section manual-action-box hidden">
+                            <h4><i class="fa-solid fa-user-shield"></i> Manager Review Action</h4>
+                            <p>This claim requires manual manager approval. Please review the audit trail and execute a decision:</p>
+                            <div class="form-group">
+                                <label for="input-approver-name">Approver Name</label>
+                                <input type="text" id="input-approver-name" value="Finance Director" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-override-notes">Review Notes</label>
+                                <textarea id="input-override-notes" rows="2" placeholder="Provide reasoning for override or approval..."></textarea>
+                            </div>
+                            <div class="manual-action-buttons">
+                                <button id="btn-manual-approve" class="btn btn-success btn-sm">
+                                    <i class="fa-solid fa-check"></i> Approve Claim
+                                </button>
+                                <button id="btn-manual-reject" class="btn btn-danger btn-sm">
+                                    <i class="fa-solid fa-xmark"></i> Reject Claim
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: TRAVEL POLICY -->
+    <div id="modal-policy" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-book"></i> Acme Corp Travel & Expense Policy</h2>
+                <span class="close-modal" id="close-policy-modal">&times;</span>
+            </div>
+            <div class="modal-body markdown-content" id="policy-modal-body">
+                <!-- Loaded via JS -->
+                <p>Loading policy...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD/EDIT EXPENSE -->
+    <div id="modal-expense" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="expense-modal-title">Add Expense Item</h2>
+                <span class="close-modal" id="close-expense-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="form-expense">
+                    <input type="hidden" id="input-expense-id">
+                    
+                    <div class="form-group">
+                        <label for="select-expense-category">Category</label>
+                        <div class="select-wrapper">
+                            <select id="select-expense-category" required>
+                                <option value="Flight">Flight</option>
+                                <option value="Lodging">Lodging</option>
+                                <option value="Meals">Meals</option>
+                                <option value="Incidentals">Incidentals</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="input-expense-amount">Amount ($)</label>
+                            <input type="number" id="input-expense-amount" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-expense-date">Date</label>
+                            <input type="date" id="input-expense-date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-expense-vendor">Vendor</label>
+                        <input type="text" id="input-expense-vendor" placeholder="e.g. United Airlines, Hilton" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-expense-description">Description</label>
+                        <input type="text" id="input-expense-description" placeholder="e.g. Economy flight to Chicago" required>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="check-receipt-attached">
+                        <label for="check-receipt-attached">Receipt Attached</label>
+                    </div>
+
+                    <!-- Receipt Details (conditionally visible) -->
+                    <div id="receipt-details-section" class="receipt-details-box hidden">
+                        <h4>Receipt Details (Simulated OCR Metadata)</h4>
+                        <div class="form-group">
+                            <label for="input-receipt-vendor">Receipt Vendor</label>
+                            <input type="text" id="input-receipt-vendor" placeholder="Matches expense vendor">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-receipt-amount">Receipt Amount ($)</label>
+                            <input type="number" id="input-receipt-amount" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-receipt-items">Itemized Line Items (one per line)</label>
+                            <textarea id="input-receipt-items" rows="3" placeholder="e.g.&#10;Economy Ticket: $300.00&#10;Dinner: $60.00&#10;Wine: $30.00"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="btn-cancel-expense" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" id="btn-save-expense" class="btn btn-primary">Save Expense</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

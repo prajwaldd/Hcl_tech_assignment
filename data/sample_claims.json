@@ -1,0 +1,246 @@
+[
+  {
+    "id": "claim_001",
+    "employee_name": "Alice Smith",
+    "department": "Sales",
+    "purpose": "Client Meeting in Chicago",
+    "submission_date": "2026-06-15",
+    "travel_start_date": "2026-06-10",
+    "travel_end_date": "2026-06-12",
+    "expenses": [
+      {
+        "id": "exp_101",
+        "category": "Flight",
+        "amount": 220.00,
+        "date": "2026-06-10",
+        "vendor": "United Airlines",
+        "description": "Economy class flight from Detroit to Chicago",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 220.00,
+          "date": "2026-06-10",
+          "vendor": "United Airlines",
+          "items": ["Economy Ticket DET-CHI"]
+        }
+      },
+      {
+        "id": "exp_102",
+        "category": "Lodging",
+        "amount": 140.00,
+        "date": "2026-06-10",
+        "vendor": "Hyatt Place Chicago",
+        "description": "1 night stay",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 140.00,
+          "date": "2026-06-11",
+          "vendor": "Hyatt Place Chicago",
+          "items": ["Room Rate: $140.00", "Taxes: $0.00"]
+        }
+      },
+      {
+        "id": "exp_103",
+        "category": "Meals",
+        "amount": 60.00,
+        "date": "2026-06-10",
+        "vendor": "Giodano's Pizza",
+        "description": "Dinner with client prospect",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 60.00,
+          "date": "2026-06-10",
+          "vendor": "Giordano's Pizza",
+          "items": ["Deep Dish Pizza: $45.00", "Soft Drinks: $5.00", "Tip: $10.00"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_002",
+    "employee_name": "Bob Jones",
+    "department": "Engineering",
+    "purpose": "Tech Conference in Austin",
+    "submission_date": "2026-06-20",
+    "travel_start_date": "2026-06-14",
+    "travel_end_date": "2026-06-16",
+    "expenses": [
+      {
+        "id": "exp_201",
+        "category": "Flight",
+        "amount": 350.00,
+        "date": "2026-06-14",
+        "vendor": "Delta Airlines",
+        "description": "Economy class flight to Austin",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 350.00,
+          "date": "2026-06-14",
+          "vendor": "Delta Airlines",
+          "items": ["Economy Ticket"]
+        }
+      },
+      {
+        "id": "exp_202",
+        "category": "Lodging",
+        "amount": 440.00,
+        "date": "2026-06-14",
+        "vendor": "The Driskill Austin",
+        "description": "2 nights stay at conference hotel ($220/night)",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 440.00,
+          "date": "2026-06-16",
+          "vendor": "The Driskill Austin",
+          "items": ["Night 1: $220.00", "Night 2: $220.00"]
+        }
+      },
+      {
+        "id": "exp_203",
+        "category": "Meals",
+        "amount": 90.00,
+        "date": "2026-06-15",
+        "vendor": "Salt Lick BBQ",
+        "description": "Dinner at conference",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 90.00,
+          "date": "2026-06-15",
+          "vendor": "Salt Lick BBQ",
+          "items": ["BBQ Platter: $50.00", "Cabernet Sauvignon Wine: $30.00", "Tip: $10.00"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_003",
+    "employee_name": "Charlie Brown",
+    "department": "Business Dev",
+    "purpose": "Partner Meeting in Miami",
+    "submission_date": "2026-06-22",
+    "travel_start_date": "2026-06-18",
+    "travel_end_date": "2026-06-20",
+    "expenses": [
+      {
+        "id": "exp_301",
+        "category": "Flight",
+        "amount": 1200.00,
+        "date": "2026-06-18",
+        "vendor": "American Airlines",
+        "description": "First Class domestic flight from New York to Miami",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 1200.00,
+          "date": "2026-06-18",
+          "vendor": "American Airlines",
+          "items": ["First Class Ticket NYC-MIA"]
+        }
+      },
+      {
+        "id": "exp_302",
+        "category": "Lodging",
+        "amount": 600.00,
+        "date": "2026-06-18",
+        "vendor": "W Hotel Miami",
+        "description": "2 nights at $300/night",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 600.00,
+          "date": "2026-06-20",
+          "vendor": "W Hotel Miami",
+          "items": ["Night 1: $300.00", "Night 2: $300.00"]
+        }
+      },
+      {
+        "id": "exp_303",
+        "category": "Meals",
+        "amount": 350.00,
+        "date": "2026-06-19",
+        "vendor": "Prime 112 Steakhouse",
+        "description": "Team dinner",
+        "receipt_attached": false
+      }
+    ]
+  },
+  {
+    "id": "claim_004",
+    "employee_name": "Diana Prince",
+    "department": "Operations",
+    "purpose": "Partner Summit in London",
+    "submission_date": "2026-06-25",
+    "travel_start_date": "2026-06-20",
+    "travel_end_date": "2026-06-24",
+    "expenses": [
+      {
+        "id": "exp_401",
+        "category": "Flight",
+        "amount": 2100.00,
+        "date": "2026-06-20",
+        "vendor": "British Airways",
+        "description": "Business Class flight from NYC to London (Duration: 7.5 hours)",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 2100.00,
+          "date": "2026-06-20",
+          "vendor": "British Airways",
+          "items": ["Business Class Ticket NYC-LHR", "Duration: 7h 30m"]
+        }
+      },
+      {
+        "id": "exp_402",
+        "category": "Lodging",
+        "amount": 720.00,
+        "date": "2026-06-20",
+        "vendor": "The Hilton London",
+        "description": "3 nights stay at $240/night in London",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 720.00,
+          "date": "2026-06-23",
+          "vendor": "The Hilton London",
+          "items": ["Room Rate: 3 nights @ $240.00"]
+        }
+      },
+      {
+        "id": "exp_403",
+        "category": "Meals",
+        "amount": 70.00,
+        "date": "2026-06-21",
+        "vendor": "The Ledbury",
+        "description": "Lunch with partner team",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 70.00,
+          "date": "2026-06-21",
+          "vendor": "The Ledbury",
+          "items": ["Lunch set menu", "Sparkling water"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "claim_005",
+    "employee_name": "Evan Wright",
+    "department": "HR",
+    "purpose": "Software Training",
+    "submission_date": "2026-06-28",
+    "travel_start_date": "2026-05-10",
+    "travel_end_date": "2026-05-11",
+    "expenses": [
+      {
+        "id": "exp_501",
+        "category": "Flight",
+        "amount": 350.00,
+        "date": "2026-05-10",
+        "vendor": "Delta Airlines",
+        "description": "Economy class flight to Austin",
+        "receipt_attached": true,
+        "receipt_metadata": {
+          "amount": 350.00,
+          "date": "2026-05-10",
+          "vendor": "Delta Airlines",
+          "items": ["Economy Ticket"]
+        }
+      }
+    ]
+  }
+]
